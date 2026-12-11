@@ -1,0 +1,50 @@
+@font-face {
+  font-family: "PlayfairDisplay";
+  src: url("/fonts/PlayfairDisplay-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "PlayfairDisplay Italic";
+  src: url("/fonts/PlayfairDisplay-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+:root {
+  /* farver */
+  --primary-color: #f6f5f2;
+  --secondary-color: #fff;
+  --brand-color: #19283f;
+  --paragraph-color: #0000;
+
+  /* fonte */
+  --font-header: "PlayfairDisplay";
+  --font-header-italic: "PlayfairDisplay Italic";
+  --font-body: "Manrope";
+  /* fontstørrelser */
+
+  --h1-desk: 4rem;
+  --h2-desk: 2rem;
+  --h3-desk: 1.5rem;
+  --p-desk: 1rem;
+
+  --h1-mobil: 2.25rem;
+  --h2-mobil: 1.5rem;
+  --h3-mobil: 1rem;
+  --p-mobil: 0.75rem;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--primary-color);
+}
