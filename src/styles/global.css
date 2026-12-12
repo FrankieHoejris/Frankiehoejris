@@ -28,6 +28,8 @@
   --font-header: "PlayfairDisplay";
   --font-header-italic: "PlayfairDisplay Italic";
   --font-body: "Manrope";
+  --mobil-margin: 20px;
+  --mobil-lodret-margin: 32px;
 
   /* fontstørrelser */
   --logo-transform: uppercase;
@@ -51,4 +53,8 @@ body {
   width: 100%;
   height: 100%;
   background-color: var(--primary-color);
+}
+
+body > :not(header) {
+  margin: var(--mobil-lodret-margin) var(--mobil-margin);
 }
