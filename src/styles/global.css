@@ -1,18 +1,18 @@
 @font-face {
   font-family: "PlayfairDisplay";
-  src: url("/fonts/PlayfairDisplay-Regular.woff2") format("woff2");
+  src: url("/fonts/PlayfairDisplay-VariableFont_wght.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
 }
 @font-face {
   font-family: "PlayfairDisplay Italic";
-  src: url("/fonts/PlayfairDisplay-Italic.woff2") format("woff2");
+  src: url("/fonts/PlayfairDisplay-Italic-VariableFont_wght.woff2") format("woff2");
   font-style: italic;
   font-weight: 400;
 }
 @font-face {
   font-family: "Manrope";
-  src: url("/fonts/Manrope-Regular.woff2") format("woff2");
+  src: url("/fonts/Manrope-VariableFont_wght.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
 }
@@ -28,6 +28,7 @@
   --font-header: "PlayfairDisplay";
   --font-header-italic: "PlayfairDisplay Italic";
   --font-body: "Manrope";
+
   /* fontstørrelser */
   --logo-transform: uppercase;
 
