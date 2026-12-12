@@ -22,7 +22,7 @@
   --primary-color: #f6f5f2;
   --secondary-color: #fff;
   --brand-color: #19283f;
-  --paragraph-color: #0000;
+  --paragraph-color: #000;
 
   /* fonte */
   --font-header: "PlayfairDisplay";
@@ -35,13 +35,13 @@
   --h2-desk: 2rem;
   --h3-desk: 1.5rem;
   --p-desk: 1rem;
-  --logo-desk: 0.95rem;
+  --logo-size-desk: 0.95rem;
 
   --h1-mobil: 2.25rem;
   --h2-mobil: 1.5rem;
   --h3-mobil: 1rem;
   --p-mobil: 0.75rem;
-  --logo-mobil: 0.75rem;
+  --logo-size-mobil: 0.75rem;
 }
 
 html,
