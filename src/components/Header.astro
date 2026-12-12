@@ -1,0 +1,176 @@
+<header>
+  <nav>
+    <a class="logodesk" href="/">
+      Frankie Højris
+    </a>
+
+    <button class="burger" type="button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <button class="menu-backdrop" type="button" aria-label="Close menu"></button>
+
+    <ul class="menu">
+      <li class="work-item">
+        <button class="work-button" aria-expanded="false" type="button">
+          Work
+        </button>
+        <ul class="submenu">
+          <li>
+            <a href="">Millinery</a>
+          </li>
+          <li>
+            <a href="">Costume design</a>
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="">About</a>
+      </li>
+      <li>
+        <a href="">Contact</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const burger = document.querySelector(".burger");
+  const menu = document.querySelector(".menu");
+  const backdrop = document.querySelector(".menu-backdrop");
+
+  const setMenuOpen = (isOpen) => {
+    burger?.classList.toggle("active", isOpen);
+    menu?.classList.toggle("active", isOpen);
+    backdrop?.classList.toggle("active", isOpen);
+    burger?.setAttribute("aria-expanded", String(isOpen));
+  };
+
+  burger?.addEventListener("click", () => {
+    setMenuOpen(!menu?.classList.contains("active"));
+  });
+
+  backdrop?.addEventListener("click", () => setMenuOpen(false));
+
+  const workButton = document.querySelector(".work-button");
+  const workItem = document.querySelector(".work-item");
+
+  workButton?.addEventListener("click", () => {
+    workItem?.classList.toggle("active");
+
+    const isOpen = workItem?.classList.contains("active");
+    workButton.setAttribute("aria-expanded", isOpen);
+  });
+</script>
+
+<style>
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  nav a {
+    text-decoration: none;
+  }
+  .logodesk,
+  .burger {
+    position: relative;
+    z-index: 3;
+  }
+  .menu-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background-color: rgb(0 0 0 / 25%);
+    cursor: pointer;
+    z-index: 1;
+  }
+  .menu-backdrop.active {
+    display: block;
+  }
+  .burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    width: 40px;
+    height: 40px;
+    padding: 7px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  .burger span {
+    display: block;
+    width: 25px;
+    height: 1px;
+    background-color: #000;
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .burger.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .burger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .burger.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50vh;
+    height: 50dvh;
+    padding: 60px 20px 20px;
+    margin: 0;
+    box-sizing: border-box;
+    background-color: var(--primary-color);
+    list-style: none;
+    overflow-y: auto;
+    z-index: 2;
+    visibility: hidden;
+    transform: translateY(-100%);
+    transition:
+      transform 0.3s ease,
+      visibility 0s linear 0.3s;
+  }
+
+  .menu.active {
+    visibility: visible;
+    transform: translateY(0);
+    transition:
+      transform 0.3s ease,
+      visibility 0s;
+  }
+
+  .submenu {
+    display: none;
+    list-style: none;
+    padding: 10px 0 0 15px;
+    margin: 0;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .work-item.active .submenu {
+    display: flex;
+  }
+</style>
