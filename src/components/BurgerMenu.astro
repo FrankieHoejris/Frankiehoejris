@@ -139,7 +139,7 @@ import sekLogo from "../assets/sek-logo-mobil.svg";
   .burger {
     position: relative;
     z-index: 3;
-    margin-right: var(--mobil-margin);
+    margin-right: var(--margin-vandret);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -257,5 +257,71 @@ import sekLogo from "../assets/sek-logo-mobil.svg";
       max-height 0.3s ease,
       padding-top 0.3s ease,
       visibility 0s;
+  }
+
+  @media (min-width: 768px) {
+    .burger,
+    .menu-backdrop,
+    .menu-backdrop.active {
+      display: none;
+    }
+
+    .menu {
+      position: static;
+      width: auto;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      margin: 0 var(--margin-vandret) 0 0;
+      padding: 0;
+      flex-direction: row;
+      background: transparent;
+      overflow: visible;
+      text-align: right;
+      z-index: auto;
+      visibility: visible;
+      transform: none;
+      transition: none;
+    }
+
+    .menu.active {
+      visibility: visible;
+      transform: none;
+      transition: none;
+    }
+
+    .menu-links {
+      flex-direction: row;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .menu-links > li > a,
+    .work-button {
+      font-size: var(--p-desk);
+    }
+
+    .submenu a {
+      font-size: var(--p-desk);
+    }
+
+    .menu-socials {
+      display: none;
+    }
+
+    .work-item {
+      position: relative;
+    }
+
+    .submenu {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: max-content;
+      padding-inline: 12px;
+      background-color: var(--primary-color);
+      transform: translateX(-50%);
+      z-index: 2;
+    }
   }
 </style>

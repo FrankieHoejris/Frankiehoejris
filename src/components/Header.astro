@@ -16,12 +16,12 @@ import BurgerMenu from "./BurgerMenu.astro";
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-block: var(--mobil-lodret-margin);
+    padding-block: var(--margin-lodret);
     position: relative;
     z-index: 1;
   }
   .logodesk {
-    margin-left: var(--mobil-margin);
+    margin-left: var(--margin-vandret);
     position: relative;
     z-index: 3;
     font-family: var(--font-header);
@@ -29,5 +29,11 @@ import BurgerMenu from "./BurgerMenu.astro";
     text-decoration: none;
     text-transform: var(--logo-transform);
     color: var(--paragraph-color);
+  }
+
+  @media (min-width: 768px) {
+    .logodesk {
+      font-size: var(--logo-size-desk);
+    }
   }
 </style>

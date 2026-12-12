@@ -28,8 +28,8 @@
   --font-header: "PlayfairDisplay";
   --font-header-italic: "PlayfairDisplay Italic";
   --font-body: "Manrope";
-  --mobil-margin: 20px;
-  --mobil-lodret-margin: 32px;
+  --margin-vandret: 20px;
+  --margin-lodret: 32px;
 
   /* fontstørrelser */
   --logo-transform: uppercase;
@@ -47,6 +47,13 @@
   --logo-size-mobil: 0.75rem;
 }
 
+@media (min-width: 768px) {
+  :root {
+    --margin-vandret: 80px;
+    --margin-lodret: 40px;
+  }
+}
+
 html,
 body {
   margin: 0;
@@ -56,5 +63,5 @@ body {
 }
 
 body > :not(header) {
-  margin: var(--mobil-lodret-margin) var(--mobil-margin);
+  margin: var(--margin-lodret) var(--margin-vandret);
 }
