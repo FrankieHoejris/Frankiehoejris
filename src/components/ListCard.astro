@@ -2,6 +2,7 @@
 const { product } = Astro.props;
 ---
 
+<!-- Listcardet for hver hat -->
 <a class="list-card" href={`/single-view/${product.id}`}>
   <div class="image-wrap">
     <img class="main-image" src={product.img[0]} alt={product.productname} />
@@ -11,6 +12,7 @@ const { product } = Astro.props;
   </div>
 </a>
 
+<!-- Scriptet der hjælper til at kunne have en click funktion i mobile, der gør at vi kan klikke og se det sekundære billede samt productname, før vi igen kan klikke og få adgang til linket (detail viewet) -->
 <script>
   document.querySelectorAll(".list-card").forEach((card) => {
     let previewShown = false;
@@ -18,7 +20,7 @@ const { product } = Astro.props;
     card.addEventListener("click", (event) => {
       const isTouchDevice = window.matchMedia("(hover: none)").matches;
 
-      // Let keyboard activation navigate normally.
+      // Her går vi tilbage til at det navigerer normalt igen
       if (!isTouchDevice || event.detail === 0) return;
 
       if (!previewShown) {
