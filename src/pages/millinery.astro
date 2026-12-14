@@ -1,7 +1,19 @@
 ---
-const url = "https://gxmpbrpnsrdwsirwpbqy.supabase.co/rest/v1/products";
-const key = "sb_publishable_rXOYCTL9nLlwGlYJ1Q-kTg_A9fkf0QV";
+const endpoint = "https://gxmpbrpnsrdwsirwpbqy.supabase.co/rest/v1/products";
+const options = {
+  headers: { apikey: "sb_publishable_rXOYCTL9nLlwGlYJ1Q-kTg_A9fkf0QV" },
+};
+const products = await fetch(endpoint, options).then((res) => res.json());
 import Layout from "../layouts/Layout.astro";
+import ListCard from "../components/ListCard.astro";
 ---
 
 <Layout title="Millinery" />
+// tilbageknap
+<h1>Millinery</h1>
+// filtrering
+<section>
+  {products.map((product) => (
+    <ListCard {product} />
+  ))}
+</section>
