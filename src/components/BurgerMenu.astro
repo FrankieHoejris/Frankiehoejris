@@ -1,7 +1,7 @@
 ---
 import instagramIcon from "../assets/Instagram.svg";
 import linkedinIcon from "../assets/Linkedin.svg";
-import sekLogo from "../assets/sek-logo-mobil.svg";
+import grafikElem from "../assets/grafik-elem.svg";
 ---
 
 <button class="burger" type="button" aria-label="Toggle menu" aria-expanded="false">
@@ -37,7 +37,7 @@ import sekLogo from "../assets/sek-logo-mobil.svg";
   </ul>
 
   <div class="menu-socials">
-    <img class="sek-logo-mobil" src={sekLogo.src} alt="Sekundært logo" />
+    <img class="grafik-elem" src={grafikElem.src} alt="Grafisk element" />
     <div class="social-links">
       <a href="https://www.instagram.com/frankie.hoejris/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
         <img src={instagramIcon.src} alt="" />
@@ -84,13 +84,10 @@ import sekLogo from "../assets/sek-logo-mobil.svg";
 <style>
   .menu a {
     text-decoration: none;
-    color: var(--paragraph-color);
   }
 
   .menu-links > li > a,
   .work-button {
-    color: var(--paragraph-color);
-    font-family: var(--font-body);
     font-size: var(--h3-mobil);
     text-transform: var(--logo-transform);
   }
@@ -104,9 +101,6 @@ import sekLogo from "../assets/sek-logo-mobil.svg";
   }
 
   .submenu a {
-    color: var(--paragraph-color);
-    font-family: var(--font-body);
-    font-size: var(--p-mobil);
     text-transform: var(--logo-transform);
   }
 
@@ -118,7 +112,7 @@ import sekLogo from "../assets/sek-logo-mobil.svg";
     padding-top: 12px;
   }
 
-  .sek-logo-mobil {
+  .grafik-elem {
     display: block;
     width: 81px;
     height: auto;
@@ -231,6 +225,10 @@ import sekLogo from "../assets/sek-logo-mobil.svg";
     padding: 0;
     list-style: none;
   }
+  .menu-links a:hover,
+  .work-button:hover {
+    text-decoration: underline;
+  }
 
   .submenu {
     display: flex;
@@ -298,10 +296,6 @@ import sekLogo from "../assets/sek-logo-mobil.svg";
 
     .menu-links > li > a,
     .work-button {
-      font-size: var(--p-desk);
-    }
-
-    .submenu a {
       font-size: var(--p-desk);
     }
 

@@ -1,1 +1,57 @@
-<footer></footer>
+---
+import Seklogo from "../assets/sek-logo.svg";
+import instagramIcon from "../assets/Instagram.svg";
+import linkedinIcon from "../assets/Linkedin.svg";
+---
+
+<footer>
+  <div class="footer">
+    <div>
+      <a href="mailto:Frankiehoejris@gmail.com">Frankiehoejris@gmail.com</a>
+      <p>CVR: 9090909090</p>
+    </div>
+
+    <a href="/" aria-label="Sekundært logo">
+      <img src={Seklogo.src} alt="Sekundært logo" />
+    </a>
+
+    <div class="social-links">
+      <a href="https://www.instagram.com/frankie.hoejris/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+        <img src={instagramIcon.src} alt="" />
+      </a>
+      <a href="https://www.linkedin.com/in/ida-marie-h%C3%B8jris/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+        <img src={linkedinIcon.src} alt="" />
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .social-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .footer > a {
+    justify-self: center;
+  }
+
+  .footer > div:first-child {
+    min-width: 0;
+  }
+
+  .social-links {
+    justify-self: end;
+  }
+</style>
