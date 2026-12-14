@@ -8,15 +8,17 @@ import Layout from "../layouts/Layout.astro";
 import ListCard from "../components/ListCard.astro";
 ---
 
-<Layout title="Millinery" />
-<!-- tilbageknap  her -->
-<h1>Millinery</h1>
-<!-- Filter knapper  her -->
-<section>
-  {products.map((product) => (
-    <ListCard {product} />
-  ))}
-</section>
+<Layout title="Millinery">
+  <!-- tilbageknap  her -->
+  <h1>Millinery</h1>
+  <!-- Filter knapper  her -->
+  <section>
+    {products.map((product) => (
+      <ListCard {product} />
+    ))}
+  </section>
+</Layout>
+
 <style>
   section {
     display: grid;
