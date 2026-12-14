@@ -1,0 +1,95 @@
+---
+const { product } = Astro.props;
+---
+
+<!-- Listcardet for hver hat -->
+<a class="list-card" href={`/single-view/${product.id}`}>
+  <div class="image-wrap">
+    <img class="main-image" src={product.img[0]} alt={product.productname} />
+    <img class="second-image" src={product.img[1] ?? product.img[0]} alt="" />
+    <span class="overlay"></span>
+    <span class="product-name">{product.productname}</span>
+  </div>
+</a>
+
+<!-- Scriptet der hjælper til at kunne have en click funktion i mobile, der gør at vi kan klikke og se det sekundære billede samt productname, før vi igen kan klikke og få adgang til linket (detail viewet) -->
+<script>
+  document.querySelectorAll(".list-card").forEach((card) => {
+    let previewShown = false;
+
+    card.addEventListener("click", (event) => {
+      const isTouchDevice = window.matchMedia("(hover: none)").matches;
+
+      // Her går vi tilbage til at det navigerer normalt igen
+      if (!isTouchDevice || event.detail === 0) return;
+
+      if (!previewShown) {
+        event.preventDefault();
+        card.classList.add("show-preview");
+        previewShown = true;
+      }
+      // Ved næste click skal den viderestille os til anchor linket i stedet for at vise det andet billede
+    });
+  });
+</script>
+
+<style>
+  .image-wrap {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+  }
+
+  .image-wrap img,
+  .overlay,
+  .product-name {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .image-wrap img {
+    object-fit: cover;
+    transition: opacity 0.3s;
+  }
+
+  .second-image,
+  .overlay,
+  .product-name {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .overlay {
+    background: rgb(128 128 128 / 50%);
+  }
+
+  .product-name {
+    display: grid;
+    place-items: center;
+    color: white;
+  }
+
+  .show-preview .main-image {
+    opacity: 0;
+  }
+
+  .show-preview .second-image,
+  .show-preview .overlay,
+  .show-preview .product-name {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .list-card:hover .main-image {
+      opacity: 0;
+    }
+
+    .list-card:hover .second-image,
+    .list-card:hover .overlay,
+    .list-card:hover .product-name {
+      opacity: 1;
+    }
+  }
+</style>
