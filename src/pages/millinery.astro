@@ -17,3 +17,17 @@ import ListCard from "../components/ListCard.astro";
     <ListCard {product} />
   ))}
 </section>
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 768px) {
+    section {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+  }
+</style>
