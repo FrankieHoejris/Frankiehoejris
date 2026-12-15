@@ -1,109 +1,126 @@
 ---
-import Button from "./Button.astro";
+import IndexcardContact from "./IndexcardContact.astro";
 ---
 
 <section class="frankiecard">
-    
-    <div class="intro">
-        
-        <div class="overskrift">
+  <div class="intro">
+    <div class="img">
+      <div class="overskrift">
         <h2>Frankie Højris</h2>
-        </div>
-
-        <div class="img">
-         <img src="/img/frankie.webp" alt="frankie">
-         </div>
-
-         <div class="p">
-        <p>Holding a Master’s in Costume Design and trained in millinery at the Royal Danish Theatre, my work lives at the intersection of high-end storytelling, design theory, and tactile craftsmanship.</p>
-   </div>
-
-   <div class="desktop-only">
-<h3>Do you have an idea? <br/> Let's bring it to life</h3> 
-<Button text = "Contact" link="#"/> 
-
-   </div>
+      </div>
+      <img src="/img/frankie.webp" alt="frankie" />
     </div>
+
+    <div class="p">
+      <p>Holding a Master's in Costume Design and trained in millinery at the Royal Danish Theatre, my work lives at the intersection of high-end storytelling, design theory, and tactile craftsmanship.</p>
+    </div>
+
+    <div class="contact">
+      <IndexcardContact />
+    </div>
+  </div>
 </section>
 
-
 <style>
+  .intro img {
+    width: 100%;
+    height: 400px;
+    border-radius: 7px 7px 0 0;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+  }
 
-    .desktop-only {
-        display: none;
-    }
+  .img {
+    position: relative;
+    margin-top: -60px;
+  }
 
- .intro img {
-        width: 100%;
-        height: 400px;
-        border-radius: 7px 7px 0 0;
-        display: block;
-        margin-top: -60px;
-        object-fit: cover;
-        object-position: center;
-    }
+  .intro {
+    position: relative;
+    /* background-color: var(--secondary-color); */
+    margin-top: 150px;
+  }
 
-.intro {
-        position: relative;
-        /* background-color: var(--secondary-color); */
-        margin-top: 150px;
-    }
+  .intro h2 {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    text-align: center;
+    width: 100%;
+    color: var(--secondary-color);
+    margin: 0;
+    transform: translateX(-50%);
+  }
 
-    .intro h2 {
-position: absolute;
-top: 20px;
-left: 50%;
-transform: translateX(-50%);
-text-align: center;
-width: 100%;
-color: var(--secondary-color);
-margin: var(--margin-lodret)
-    }
-
-    /* .intro p {
-        margin: var(--margin-lodret)
-    } */
-
-    .p {
-        background-color: var(--secondary-color);
-         width: calc(100% + var(--margin-vandret) + var(--margin-vandret));
+  .p {
+    box-sizing: border-box;
+    width: calc(100% + var(--margin-vandret) + var(--margin-vandret));
     margin-inline: calc(0px - var(--margin-vandret));
-    }
+    padding-inline: var(--margin-vandret);
+    padding-bottom: var(--margin-lodret);
+    background-color: var(--secondary-color);
+  }
 
-    @media (min-width: 768px) {
+  .p p {
+    margin-top: 0;
+    padding-top: 2rem;
+  }
 
- .intro {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        align-items: end;
-        margin-left: 0;
-    }
-
-    .overskrift h2 {
-        grid-column: 1;
-        position: static;
-        transform: none;
-        text-align: left;
-        color: var(--brand-color);
+  @media (min-width: 768px) {
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      column-gap: clamp(1.5rem, 3vw, 3rem);
+      row-gap: 0;
+      margin-top: 120px;
+      box-sizing: border-box;
+      width: calc(100% + var(--margin-vandret) + var(--margin-vandret));
+      margin-inline: calc(0px - var(--margin-vandret));
+      padding-inline: var(--margin-vandret);
+      background-color: var(--secondary-color);
     }
 
     .img {
-        grid-column: 2;
+      display: contents;
+    }
+
+    .overskrift {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: end;
+    }
+
+    .intro h2 {
+      position: static;
+      width: auto;
+      margin: 0;
+      transform: none;
+      color: var(--brand-color);
+      text-align: left;
+    }
+
+    .img img {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      margin-top: 0;
+      transform: translateY(-60px);
     }
 
     .p {
-        grid-column: 1;
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+      width: auto;
+      margin: 0;
+      padding-inline: 0;
+      background-color: transparent;
     }
 
-     .desktop-only {
-        display: block;
-        grid-column: 3;
-        align-items: center;
-        margin-bottom: 60px;
+    .contact {
+      grid-column: 3;
+      grid-row: 1 / span 2;
     }
-
-    }
-
+  }
 </style>
-
-
