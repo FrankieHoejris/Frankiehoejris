@@ -1,10 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import grafikElem from "../assets/grafik-elem.svg";
+import BackButton from "../components/BackButton.astro";
 ---
 
 <Layout title="Contact">
-  <!-- Backbutton -->
+  <BackButton />
   <div class="contact-heading">
     <h1>Get in touch</h1>
     <img src={grafikElem.src} alt="Grafisk element" />
@@ -46,8 +47,9 @@ import grafikElem from "../assets/grafik-elem.svg";
         </label>
         <textarea id="message" name="message" required></textarea>
       </div>
-      <button type="submit">Send Message</button>
-      <!-- Button -->
+      <button class="submit-button" type="submit">
+        Submit
+      </button>
     </form>
   </section>
 </Layout>
@@ -59,11 +61,15 @@ import grafikElem from "../assets/grafik-elem.svg";
     throw new Error("Contact form not found.");
   }
 
+  // Brug den samme liste af felter til både indsendelse og løbende validering.
   const fields = Array.from(
     form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea"),
   );
+
+  // Vis først fejlmarkeringer, efter brugeren har prøvet at sende formularen.
   let hasAttemptedSubmit = false;
 
+  // aria-invalid gør fejlstatus tilgængelig og bruges af CSS til den røde markering.
   const updateFieldValidity = (field: HTMLInputElement | HTMLTextAreaElement) => {
     if (field.validity.valid) {
       field.removeAttribute("aria-invalid");
@@ -73,32 +79,38 @@ import grafikElem from "../assets/grafik-elem.svg";
   };
 
   form.addEventListener("submit", (event) => {
+    // Formularen sendes ikke til en server; gyldige felter nulstilles lokalt.
     event.preventDefault();
     hasAttemptedSubmit = true;
 
-    const invalidFields = fields.filter((field) => !field.validity.valid);
     fields.forEach(updateFieldValidity);
+    const firstInvalidField = fields.find((field) => !field.validity.valid);
 
-    if (invalidFields.length > 0) {
-      invalidFields[0].focus();
+    if (firstInvalidField) {
+      // Behold svarene, og flyt fokus til det første felt, der skal rettes.
+      firstInvalidField.focus();
       return;
     }
 
     form.reset();
-    fields.forEach((field) => field.removeAttribute("aria-invalid"));
     hasAttemptedSubmit = false;
   });
 
-  fields.forEach((field) => {
-    field.addEventListener("input", () => {
-      if (hasAttemptedSubmit) {
-        updateFieldValidity(field);
-      }
-    });
+  // Én lytter på formularen opdaterer feltets fejlmarkering, mens brugeren skriver.
+  form.addEventListener("input", (event) => {
+    if (!hasAttemptedSubmit) return;
+
+    const field = event.target;
+    if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+      updateFieldValidity(field);
+    }
   });
 </script>
 
 <style>
+  :global(.button-back) {
+    margin-top: 2rem;
+  }
   .contact-heading {
     display: flex;
     flex-direction: column;
@@ -106,28 +118,24 @@ import grafikElem from "../assets/grafik-elem.svg";
     justify-content: center;
     padding-bottom: 2rem;
     padding-top: 1rem;
-    /* gap: 1rem; */
   }
+
   .contact-heading h1 {
     margin: 0;
     padding: 1.5rem 1rem;
   }
+
   .contact-heading img {
     width: clamp(56px, 8vw, 96px);
     height: auto;
     margin: 0;
   }
+
   img {
     display: block;
     margin-inline: auto;
   }
-  label {
-    display: block;
-    color: var(--paragraph-color);
-  }
-  .required {
-    color: #777;
-  }
+
   form {
     display: grid;
     gap: 2rem;
@@ -138,32 +146,66 @@ import grafikElem from "../assets/grafik-elem.svg";
     display: grid;
     gap: 1rem;
   }
+
+  label {
+    display: block;
+    color: var(--paragraph-color);
+  }
+
+  .required {
+    color: #777;
+  }
+
   input,
   textarea {
     font: inherit;
   }
+
   input {
     border: 0.25px solid #000;
     border-radius: 7px;
     padding: 12px;
     background-color: #fff;
   }
+
   textarea {
     border: 0.25px solid #000;
     padding: 12px;
     background-color: #fff;
     min-height: 150px;
   }
+
   input:focus,
   textarea:focus {
     background-color: #fff;
     border-color: var(--paragraph-color);
     outline: 1px solid var(--paragraph-color);
   }
+
   input[aria-invalid="true"],
   textarea[aria-invalid="true"] {
     border-color: #c62828;
     outline-color: #c62828;
+  }
+
+  .submit-button {
+    justify-self: center;
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-flex;
+    font-family: var(--font-body);
+    font-size: 10px;
+    padding: 8.5px 15px;
+    border-radius: 7px;
+    background-color: var(--brand-color);
+    border: 1px solid var(--brand-color);
+    cursor: pointer;
+  }
+
+  .submit-button:hover {
+    background-color: var(--secondary-color);
+    color: var(--brand-color);
   }
 
   @media (min-width: 768px) {
@@ -179,6 +221,12 @@ import grafikElem from "../assets/grafik-elem.svg";
 
     .form_group:nth-child(n + 3) {
       grid-column: 1 / -1;
+    }
+
+    .submit-button {
+      justify-self: start;
+      font-size: 14px;
+      padding: 4.4px 20px;
     }
   }
 </style>
