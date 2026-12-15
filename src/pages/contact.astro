@@ -5,8 +5,8 @@ import BackButton from "../components/BackButton.astro";
 ---
 
 <Layout title="Contact">
-  <BackButton />
   <div class="contact-heading">
+    <BackButton />
     <h1>Get in touch</h1>
     <img src={grafikElem.src} alt="Grafisk element" />
   </div>
@@ -115,21 +115,25 @@ import BackButton from "../components/BackButton.astro";
 </script>
 
 <style>
-  :global(.button-back) {
-    margin-top: 2rem;
-  }
   .contact-heading {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding-bottom: 2rem;
-    padding-top: 1rem;
+  }
+
+  .contact-heading :global(.button-back) {
+    position: absolute;
+    top: 2rem;
+    left: 0;
   }
 
   .contact-heading h1 {
-    margin: 0;
-    padding: 1.5rem 1rem;
+    margin-block: 0.67em;
+    padding: 0;
+    text-align: center;
   }
 
   .contact-heading img {
