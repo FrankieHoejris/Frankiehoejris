@@ -1,0 +1,37 @@
+---
+const { text, link } = Astro.props;
+---
+
+<a href={link}>{text}</a>
+
+<style>
+  a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-flex;
+    font-family: var(--font-body);
+    font-size: 10px;
+    padding: 8.5px 15px;
+    border-radius: 7px;
+    background-color: var(--brand-color);
+    border: 1px solid var(--brand-color);
+    
+  }
+
+  a:hover {
+    background-color: var(--secondary-color);
+    color: var(--brand-color);
+  }
+
+
+
+/* desktop */
+
+@media (min-width: 768px) {
+    a {
+      font-size: 14px;
+      padding: 4.4px 20px;
+    }
+  }
+  </style>
