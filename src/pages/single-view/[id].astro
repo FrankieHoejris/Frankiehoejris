@@ -51,6 +51,24 @@ const { product } = Astro.props;
   </div>
 </Layout>
 
+<script>
+  document.querySelectorAll<HTMLImageElement>(".gallery img").forEach((image) => {
+    const checkOrientation = () => {
+      if (image.naturalHeight > image.naturalWidth) {
+        image.classList.add("portrait");
+      } else {
+        image.classList.add("landscape");
+      }
+    };
+
+    if (image.complete) {
+      checkOrientation();
+    } else {
+      image.addEventListener("load", checkOrientation, { once: true });
+    }
+  });
+</script>
+
 <style>
   .single-details-head {
     color: var(--brand-color);
@@ -73,11 +91,20 @@ const { product } = Astro.props;
     object-fit: cover;
   }
 
-  .gallery img:nth-child(2) {
+  /* .gallery img:nth-child(2) {
+      grid-row: span 2;
+    }
+
+    .gallery img:nth-child(4) {
+      grid-column: 1 / -1;
+      grid-row: span 2;
+    } */
+
+  .gallery img.portrait {
     grid-row: span 2;
   }
 
-  .gallery img:nth-child(4) {
+  .gallery img.landscape:nth-child(4) {
     grid-column: 1 / -1;
     grid-row: span 2;
   }
