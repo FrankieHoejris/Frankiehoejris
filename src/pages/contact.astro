@@ -55,56 +55,63 @@ import BackButton from "../components/BackButton.astro";
 </Layout>
 
 <script>
+  // 1. Finder kontaktforms
   const form = document.querySelector<HTMLFormElement>("#contact-form");
 
   if (!form) {
     throw new Error("Contact form not found.");
   }
 
-  // Brug den samme liste af felter til både indsendelse og løbende validering.
-  const fields = Array.from(
-    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea"),
-  );
+  // 2. Henter alle formularens felter (input og textarea)
+  const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea");
 
-  // Vis først fejlmarkeringer, efter brugeren har prøvet at sende formularen.
   let hasAttemptedSubmit = false;
 
-  // aria-invalid gør fejlstatus tilgængelig og bruges af CSS til den røde markering.
-  const updateFieldValidity = (field: HTMLInputElement | HTMLTextAreaElement) => {
+  // 3. Tjekker om felterne er udfyldt korrekt
+  function updateFieldValidity(field: HTMLInputElement | HTMLTextAreaElement) {
     if (field.validity.valid) {
       field.removeAttribute("aria-invalid");
     } else {
       field.setAttribute("aria-invalid", "true");
     }
-  };
+  }
 
-  form.addEventListener("submit", (event) => {
-    // Formularen sendes ikke til en server; gyldige felter nulstilles lokalt.
+  // 4. Håndterer formularens submit
+  function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
+
     hasAttemptedSubmit = true;
 
+    // Tjekker alle felter
     fields.forEach(updateFieldValidity);
-    const firstInvalidField = fields.find((field) => !field.validity.valid);
+
+    // Finder det øverste felt som har en fejl
+    const firstInvalidField = Array.from(fields).find((field) => !field.validity.valid);
 
     if (firstInvalidField) {
-      // Behold svarene, og flyt fokus til det første felt, der skal rettes.
       firstInvalidField.focus();
       return;
     }
 
+    // Nulstiller formularen hvis alt er udfyldt rigtigt
     form.reset();
     hasAttemptedSubmit = false;
-  });
+  }
 
-  // Én lytter på formularen opdaterer feltets fejlmarkering, mens brugeren skriver.
-  form.addEventListener("input", (event) => {
+  form.addEventListener("submit", handleSubmit);
+
+  // 5. Opdater fejl, mens man skriver, men kun hvis man allerede har forsøgt at indsende formularen
+  function handleInput(event: Event) {
     if (!hasAttemptedSubmit) return;
 
     const field = event.target;
+
     if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
       updateFieldValidity(field);
     }
-  });
+  }
+
+  form.addEventListener("input", handleInput);
 </script>
 
 <style>
@@ -195,12 +202,13 @@ import BackButton from "../components/BackButton.astro";
     font-weight: bold;
     display: inline-flex;
     font-family: var(--font-body);
-    font-size: 10px;
+    font-size: var(--p-mobil);
     padding: 8.5px 15px;
     border-radius: 7px;
     background-color: var(--brand-color);
     border: 1px solid var(--brand-color);
     cursor: pointer;
+    margin-bottom: 2rem;
   }
 
   .submit-button:hover {
@@ -225,8 +233,8 @@ import BackButton from "../components/BackButton.astro";
 
     .submit-button {
       justify-self: start;
-      font-size: 14px;
-      padding: 4.4px 20px;
+      font-size: var(--p-desk);
+      padding: 12px 30px;
     }
   }
 </style>
