@@ -91,6 +91,12 @@ button {
   font: inherit;
 }
 
+p{
+  max-width: 600px;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
 /* Nulstiller margin for alt i main */
 /* main :where(*) {
   margin: 0;

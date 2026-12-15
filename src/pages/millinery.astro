@@ -11,9 +11,10 @@ import Filter from "../components/Filter.astro";
 ---
 
 <Layout title="Millinery">
-  <h1>Millinery</h1>
   <BackButton />
- <Filter />
+  <Filter />
+  <h1>Millinery</h1>
+  <!-- Filter knapper  her -->
   <section>
     {products.map((product) => (
       <ListCard {product} />
@@ -27,10 +28,10 @@ import Filter from "../components/Filter.astro";
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
-h1 {
-  text-align: center;
-  width: 100%;
-}
+  h1 {
+    text-align: center;
+    width: 100%;
+  }
   @media (min-width: 768px) {
     section {
       display: grid;

@@ -1,5 +1,143 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import BackButton from "../../components/BackButton.astro";
+
+export async function getStaticPaths() {
+  const endpoint = "https://gxmpbrpnsrdwsirwpbqy.supabase.co/rest/v1/products";
+  const options = {
+    headers: { apikey: "sb_publishable_rXOYCTL9nLlwGlYJ1Q-kTg_A9fkf0QV" },
+  };
+
+  //   response.json() giver os vores liste af produkter
+  const response = await fetch(endpoint, options);
+  const products = await response.json();
+
+  // map() fortæller Astro at den skal lave en side for hvert product ved at brud id i URL'en
+  // props: { product } putter sidens product ind i templaten
+  return products.map((product) => ({
+    params: { id: String(product.id) },
+    props: { product },
+  }));
+}
+
+// const { product } = Astro.props giver os den variable vores galleri bruger
+const { product } = Astro.props;
 ---
 
-<Layout title="Hats" />
+<Layout title="Hats">
+  <BackButton />
+  <h1>{product.productname}</h1>
+  <div class="info-wrapper">
+    <div>
+      <p class="single-details-head">Designer:</p>
+      <p class="single-details-p">Frankie Højris</p>
+    </div>
+    <div class="materials-wrapper">
+      <p class="single-details-head">Materials:</p>
+      <p class="single-details-p">{product.materials}</p>
+    </div>
+  </div>
+
+  <!-- Her her galleriet vi henter billederne ind i -->
+  <div class="gallery">
+    {product.img.map((image) => (
+      <img src={image} alt={product.productname} />
+    ))}
+  </div>
+
+  <div>
+    <h2>{product.description_header}</h2>
+    <p>{product.description}</p>
+  </div>
+</Layout>
+
+<script>
+  document.querySelectorAll<HTMLImageElement>(".gallery img").forEach((image) => {
+    const checkOrientation = () => {
+      if (image.naturalHeight > image.naturalWidth) {
+        image.classList.add("portrait");
+      } else {
+        image.classList.add("landscape");
+      }
+    };
+
+    if (image.complete) {
+      checkOrientation();
+    } else {
+      image.addEventListener("load", checkOrientation, { once: true });
+    }
+  });
+</script>
+
+<style>
+  .single-details-head {
+    color: var(--brand-color);
+  }
+
+  .single-details-p {
+    color: #888f98;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 30vw; /* vw= viewpoint width, bestemmer hvor mange % af browser vidden den må bruge */
+    gap: 12px;
+  }
+
+  .gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* .gallery img:nth-child(2) {
+      grid-row: span 2;
+    }
+
+    .gallery img:nth-child(4) {
+      grid-column: 1 / -1;
+      grid-row: span 2;
+    } */
+
+  .gallery img.portrait {
+    grid-row: span 2;
+  }
+
+  .gallery img.landscape:nth-child(4) {
+    grid-column: 1 / -1;
+    grid-row: span 2;
+  }
+
+  @media (min-width: 768px) {
+    .info-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    .materials-wrapper {
+      grid-column: 2 / 4;
+    }
+
+    .gallery {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto; /* gør at man kan scroole til senere billeder hvis ikke de fitter siden */
+      align-items: flex-start;
+    }
+
+    .gallery img {
+      flex: 0 0 23%;
+      width: 23%;
+      height: auto;
+    }
+
+    .gallery img:nth-child(2) {
+      flex-basis: 15%;
+    }
+
+    .gallery img:nth-child(3) {
+      flex-basis: 31%;
+    }
+  }
+</style>
