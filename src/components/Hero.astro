@@ -19,9 +19,19 @@
 </section>
 
 <style>
+  h2 {
+    font-family: var(--font-body);
+    letter-spacing: 0.05rem;
+  }
   .hero-overskrift {
     margin-bottom: var(--margin-lodret);
     text-align: center;
+  }
+
+  .hero-overskrift h1,
+  .hero-overskrift h2 {
+    margin-block: 0;
+    line-height: 1.1;
   }
 
   .hero {
@@ -66,6 +76,7 @@
     transform: translate(-50%, -50%);
     color: #fff;
     text-align: center;
+    font-family: var(--font-body);
   }
 
   .hero h2::after {
