@@ -1,7 +1,7 @@
 @font-face {
   font-family: "PlayfairDisplay";
   src: url("/fonts/PlayfairDisplay-VariableFont_wght.woff2") format("woff2");
-  font-style: normal;
+  font-style: regular;
   font-weight: 400;
 }
 @font-face {
@@ -13,7 +13,7 @@
 @font-face {
   font-family: "Manrope";
   src: url("/fonts/Manrope-VariableFont_wght.woff2") format("woff2");
-  font-style: normal;
+  font-style: regular;
   font-weight: 400;
 }
 
