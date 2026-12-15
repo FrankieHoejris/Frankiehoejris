@@ -3,7 +3,10 @@ const { product } = Astro.props;
 ---
 
 <!-- Listcardet for hver hat -->
-<a class="list-card" href={`/single-view/${product.id}`}>
+<a class="list-card"
+  href={`/single-view/${product.id}`}
+  data-color={product.color}
+  data-collection={product.collection}>
   <div class="image-wrap">
     <img class="main-image" src={product.img[0]} alt={product.productname} />
     <img class="second-image" src={product.img[1] ?? product.img[0]} alt="" />
@@ -80,6 +83,10 @@ const { product } = Astro.props;
   .show-preview .product-name {
     opacity: 1;
   }
+
+  .list-card[hidden] {
+  display: none;
+}
 
   @media (hover: hover) and (pointer: fine) {
     .list-card:hover .main-image {

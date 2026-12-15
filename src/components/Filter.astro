@@ -1,0 +1,187 @@
+---
+const endpoint = "https://gxmpbrpnsrdwsirwpbqy.supabase.co/rest/v1/products";
+const options = {
+  headers: { apikey: "sb_publishable_rXOYCTL9nLlwGlYJ1Q-kTg_A9fkf0QV" },
+};
+const products = await fetch(endpoint, options).then((res) => res.json());
+---
+
+
+<div class="filter">
+ <button class="all active">All</button>
+ <div class="color-dropdown">
+    <button class="color">
+  Color <span class="arrow"></span>
+</button>
+<div class="dropdown-menu">
+  <button data-color="yellow">Yellow</button>
+  <button data-color="orange">Orange</button>
+  <button data-color="white">White</button>
+  <button data-color="silver">Silver</button>
+  <button data-color="red">Red</button>
+  <button data-color="blue">Blue</button>
+  <button data-color="green">Green</button>
+  <button data-color="black">Black</button>
+  <button data-color="pink">Pink</button>
+</div>
+ </div>
+  <button class="collections">Collections</button>
+</div>
+
+
+<script>
+  const all = document.querySelector(".all");
+  const color = document.querySelector(".color");
+  const collections = document.querySelector(".collections");
+  const dropdown = document.querySelector(".dropdown-menu");
+  const colors = document.querySelectorAll(".dropdown-menu button");
+  const cards = document.querySelectorAll(".list-card");
+
+  // Trykker på all = vis alle hatte
+  all.addEventListener("click", () => {
+    all.classList.add("active");
+    color.classList.remove("active");
+    collections.classList.remove("active");
+    dropdown.classList.remove("open");
+
+    cards.forEach((card) => {
+      card.removeAttribute("hidden");
+    });
+  });
+
+  // Trykker på collections = Vis kun kollektioner
+  collections.addEventListener("click", () => {
+    collections.classList.add("active");
+    all.classList.remove("active");
+    color.classList.remove("active");
+    dropdown.classList.remove("open");
+
+    cards.forEach((card) => {
+      if (card.getAttribute("data-collection") === "true") {
+        card.removeAttribute("hidden");
+      } else {
+        card.setAttribute("hidden", "");
+      }
+    });
+  });
+
+  // Åbn og luk dropdown-menu color
+  color.addEventListener("click", () => {
+    dropdown.classList.toggle("open");
+  });
+
+  // Filtrer efter farve i dropdown-menu
+  colors.forEach((button) => {
+    button.addEventListener("click", () => {
+      color.classList.add("active");
+      all.classList.remove("active");
+      collections.classList.remove("active");
+      dropdown.classList.remove("open");
+
+      const selectedColor = button.getAttribute("data-color");
+
+      cards.forEach((card) => {
+        const cardColors = card.getAttribute("data-color").split(",");
+
+        if (selectedColor === "yellow/orange") {
+          if (cardColors.includes("yellow") || cardColors.includes("orange")) {
+            card.removeAttribute("hidden");
+          } else {
+            card.setAttribute("hidden", "");
+          }
+        } else if (cardColors.includes(selectedColor)) {
+          card.removeAttribute("hidden");
+        } else {
+          card.setAttribute("hidden", "");
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+  }
+
+  button {
+    background-color: var(--primary-color);
+    color: var(--brand-color);
+    border: 1px solid var(--brand-color);
+    padding: 8.5px 15px;
+    border-radius: 7px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  button:hover,
+button.active {
+  background-color: var(--brand-color);
+  color: var(--secondary-color);
+}
+
+.color {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.arrow {
+  width: 6px;
+  height: 6px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.color-dropdown {
+        position: relative;
+    }
+
+.dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: var(--primary-color);
+        border: 1px solid var(--brand-color);
+        border-radius: 7px;
+        z-index: 10;
+    }
+
+.dropdown-menu.open {
+        display: flex;
+        flex-direction: column;
+        margin-top: 5px;
+        background-color: var(--primary-color);
+    }
+
+.dropdown-menu button {
+        border: none;
+        border-radius: 7px;
+        white-space: nowrap;
+        margin-top: 5px;
+        background-color: var(--primary-color);
+        padding: 5px 15px;
+    }
+
+    /* desktop */
+@media (min-width: 768px) {
+    .filter button {
+      font-size: 14px;
+      padding: 4.4px 20px;
+    }
+    .dropdown-menu.open {
+        display: flex;
+        flex-direction: column;
+        margin-top: 5px;
+        background-color: var(--primary-color);
+    }
+  }
+  </style>
