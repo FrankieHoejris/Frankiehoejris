@@ -1,5 +1,5 @@
 ---
-import Button from "./Button.astro";
+import IndexcardContact from "./IndexcardContact.astro";
 ---
 
 <section class="frankiecard">
@@ -15,20 +15,13 @@ import Button from "./Button.astro";
       <p>Holding a Master's in Costume Design and trained in millinery at the Royal Danish Theatre, my work lives at the intersection of high-end storytelling, design theory, and tactile craftsmanship.</p>
     </div>
 
-    <div class="desktop-only">
-      <h3>
-        Do you have an idea? <br /> Let's bring it to life
-      </h3>
-      <Button text="Contact" link="#" />
+    <div class="contact">
+      <IndexcardContact />
     </div>
   </div>
 </section>
 
 <style>
-  .desktop-only {
-    display: none;
-  }
-
   .intro img {
     width: 100%;
     height: 400px;
@@ -74,5 +67,60 @@ import Button from "./Button.astro";
     padding-top: 2rem;
   }
 
-  @media (min-width: 768px);
+  @media (min-width: 768px) {
+    .intro {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      column-gap: clamp(1.5rem, 3vw, 3rem);
+      row-gap: 0;
+      margin-top: 120px;
+      box-sizing: border-box;
+      width: calc(100% + var(--margin-vandret) + var(--margin-vandret));
+      margin-inline: calc(0px - var(--margin-vandret));
+      padding-inline: var(--margin-vandret);
+      background-color: var(--secondary-color);
+    }
+
+    .img {
+      display: contents;
+    }
+
+    .overskrift {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: end;
+    }
+
+    .intro h2 {
+      position: static;
+      width: auto;
+      margin: 0;
+      transform: none;
+      color: var(--brand-color);
+      text-align: left;
+    }
+
+    .img img {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      margin-top: 0;
+      transform: translateY(-60px);
+    }
+
+    .p {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+      width: auto;
+      margin: 0;
+      padding-inline: 0;
+      background-color: transparent;
+    }
+
+    .contact {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+    }
+  }
 </style>

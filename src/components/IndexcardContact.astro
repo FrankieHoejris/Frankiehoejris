@@ -1,0 +1,40 @@
+---
+import Button from "./Button.astro";
+---
+
+<div class="card">
+  <h3>Do you have an idea?</h3>
+  <h3>Let's bring it to life</h3>
+
+  <Button text="Contact" link="#" />
+</div>
+<style>
+  .card {
+    text-align: center;
+    margin: 0;
+  }
+
+  .card h3 {
+    margin: 0;
+  }
+
+  .card h3:first-of-type {
+    margin-bottom: 0.25rem;
+  }
+
+  .card h3 + h3 {
+    margin-bottom: 2rem;
+  }
+
+  .card {
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  @media (min-width: 768px) {
+    .card {
+      text-align: left;
+      padding-left: 2rem;
+    }
+  }
+</style>
