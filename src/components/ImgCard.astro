@@ -1,0 +1,185 @@
+---
+const endpoint = "https://gxmpbrpnsrdwsirwpbqy.supabase.co/rest/v1/products";
+const options = {
+  headers: { apikey: "sb_publishable_rXOYCTL9nLlwGlYJ1Q-kTg_A9fkf0QV" },
+};
+const products = await fetch(endpoint, options).then((res) => res.json());
+// Finder de to hatte
+const productOne = products.find((product) => product.productname === "Uni(tri)corne");
+const productTwo = products.find((product) => product.productname === "Wave.brim");
+// Finder billederne
+const collectionImage = (product, name) => product.img.find((image) => image.includes(name));
+
+// API-billeder linker til hatten - lokale billeder linker til forsiden
+
+// src = Det primære billede
+// previewSrc = Det billede, der vises som preview
+// alt = Produktets navn til billedets alt-tekst
+// href = Link til produktets single-view-side
+
+const productImage = (product) => ({
+  src: collectionImage(product, "Collection1"),
+  previewSrc: collectionImage(product, "Collection2"),
+  alt: product.productname,
+  href: `/single-view/${product.id}`,
+});
+
+// Funktion til at oprette billeddata for lokale billeder
+const localImage = (name, alt = name) => ({
+  src: `/img/${name}.webp`,
+  previewSrc: `/img/${name}2.webp`,
+  alt,
+  href: "/",
+});
+
+// Samler alle billeder
+const images = [productImage(productOne), localImage("HAND"), productImage(productTwo), localImage("DenHemmeligeHave", "Den Hemmelige Have")];
+---
+
+<h2>Latest projects</h2>
+
+<div class="img-grid">
+  {images.map((image) => (
+    <a class="img-card" href={image.href}>
+      <div class="image-wrap">
+        <img class="main-image" src={image.src} alt={image.alt} />
+        <img class="second-image" src={image.previewSrc} alt="" />
+        <span class="overlay"></span>
+        <span class="product-name">{image.alt}</span>
+      </div>
+    </a>
+  ))}
+</div>
+
+<script>
+  // Finder billedekort med klassen .img-card
+  document.querySelectorAll(".img-card").forEach((card) => {
+    // Her fortæller du JavaScript, om preview-billedet allerede er blevet vist.
+    // false = preview er ikke vist endnu.
+    // True = preview er allerede vist.
+    let previewShown = false;
+
+    card.addEventListener("click", (event) => {
+      // Her undersøger du, om enheden ikke understøtter hover. Det bruges som en indikator for touch-enheder.
+      const isTouchDevice = window.matchMedia("(hover: none)").matches;
+      // Desktop hover og tastaturklik skal ikke udløse mobilens første tryk preview
+      if (!isTouchDevice || event.detail === 0) return;
+
+      // Første tryk viser billedet - næste tryk åbner kortets link
+      if (!previewShown) {
+        event.preventDefault();
+        card.classList.add("show-preview");
+        previewShown = true;
+      }
+    });
+  });
+</script>
+
+<style>
+  .img-grid {
+    /* Vandret scroll gør rækken til en mobilkarrusel */
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .img-card {
+    display: block;
+    /* Giver plads til halvandet kort i mobilkarrusellen */
+    flex: 0 0 calc((100% - 10px) / 1.5);
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    scroll-snap-align: start;
+  }
+
+  .image-wrap {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+  }
+
+  .image-wrap img,
+  .overlay,
+  .product-name {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.3s;
+  }
+
+  .image-wrap img {
+    object-fit: cover;
+  }
+
+  .second-image,
+  .overlay,
+  .product-name {
+    opacity: 0;
+  }
+
+  .second-image {
+    transform: scale(1);
+    transition:
+      opacity 0.3s,
+      transform 0.3s;
+  }
+
+  .overlay {
+    background: rgb(128 128 128 / 50%);
+  }
+
+  .product-name {
+    display: grid;
+    place-items: center;
+    color: white;
+  }
+
+  .show-preview .main-image {
+    opacity: 0;
+  }
+
+  .show-preview .second-image,
+  .show-preview .overlay,
+  .show-preview .product-name {
+    opacity: 1;
+  }
+
+  .show-preview .second-image {
+    /* Collection2 og de lokale billeder zoomes ind når hover bliver aktiveret */
+    transform: scale(1.2);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .img-card:hover .main-image {
+      opacity: 0;
+    }
+
+    .img-card:hover .second-image,
+    .img-card:hover .overlay,
+    .img-card:hover .product-name {
+      opacity: 1;
+    }
+
+    .img-card:hover .second-image {
+      transform: scale(1.2);
+    }
+  }
+
+  @media (min-width: 768px) {
+    /* På desktop vises alle billeder i et grid */
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      overflow: visible;
+    }
+  }
+</style>
