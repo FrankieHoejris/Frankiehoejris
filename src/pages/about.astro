@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import BackButton from "../components/BackButton.astro";
 import Button from "../components/Button.astro";
+import ToTopButton from "../components/ToTopButton.astro";
 ---
 
 <Layout title="About">
@@ -225,6 +226,7 @@ import Button from "../components/Button.astro";
         <Button text="Contact" link="/contact" />
       </div>
     </div>
+    <ToTopButton />
     <section class="about-gallery" aria-label="Selected work">
       <img src="/img/blomster.webp" alt="Colorful fabric flowers" loading="lazy" />
       <img src="/img/proces.webp" alt="A pair of handmade wings in progress" loading="lazy" />

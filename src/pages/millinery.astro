@@ -9,6 +9,7 @@ import ListCard from "../components/ListCard.astro";
 import BackButton from "../components/BackButton.astro";
 import Filter from "../components/Filter.astro";
 import Popover from "../components/Popover.astro";
+import ToTopButton from "../components/ToTopButton.astro";
 ---
 
 <Layout title="Millinery">
@@ -28,6 +29,7 @@ import Popover from "../components/Popover.astro";
       <ListCard {product} />
     ))}
   </section>
+  <ToTopButton />
   <Popover />
 </Layout>
 
