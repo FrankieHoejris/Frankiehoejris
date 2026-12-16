@@ -8,18 +8,27 @@ import Layout from "../layouts/Layout.astro";
 import ListCard from "../components/ListCard.astro";
 import BackButton from "../components/BackButton.astro";
 import Filter from "../components/Filter.astro";
+import Popover from "../components/Popover.astro";
 ---
 
 <Layout title="Millinery">
   <BackButton />
-
-  <h1>Millinery</h1>
+  <div class="hero-text">
+    <h1>Millinery</h1>
+    <div class="text-wrapper">
+      <p>
+        I design and handcraft my own collection of hats and headpieces, alongside with my theattical work. Selected pieces shown here are available for immediate purchase as one-of-a-kind items, and any design can be commissioned in custom colors
+        and sizes. Please get in touch for pricing, fittings, or bespoke inquiries.
+      </p>
+    </div>
+  </div>
   <Filter />
   <section>
     {products.map((product) => (
       <ListCard {product} />
     ))}
   </section>
+  <Popover />
 </Layout>
 
 <style>
@@ -31,8 +40,31 @@ import Filter from "../components/Filter.astro";
   h1 {
     text-align: center;
     width: 100%;
+    grid-column: 4 / 5;
+    margin-bottom: 0;
   }
+
+  .text-wrapper {
+    margin-top: 0;
+    padding-top: 0;
+    padding-bottom: 1rem;
+  }
+
   @media (min-width: 768px) {
+    h1 {
+      text-align: left;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .text-wrapper {
+      margin-top: 0%;
+      padding-top: 0;
+      padding-bottom: 2rem;
+    }
+
+    p {
+    }
     section {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr 1fr;
