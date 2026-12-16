@@ -43,7 +43,7 @@
   --p-desk: 1rem;
   --logo-size-desk: 0.95rem;
 
-  --h1-mobil: 2.35rem;
+  --h1-mobil: 2.50rem;
   --h2-mobil: 1.2rem;
   --h3-mobil: 1rem;
   --p-mobil: 0.75rem;
@@ -69,12 +69,15 @@ h1 {
   font-size: var(--h1-mobil);
   color: var(--brand-color);
   font-family: var(--font-header);
+  font-weight: 400;
 }
 
 h2 {
   font-size: var(--h2-mobil);
   color: var(--brand-color);
   font-family: var(--font-header);
+  font-weight: 400;
+  letter-spacing: 5%;
 }
 
 h3 {
@@ -114,10 +117,12 @@ p{
 
   h1 {
     font-size: var(--h1-desk);
+    font-weight: 400;
   }
 
   h2 {
     font-size: var(--h2-desk);
+  
   }
 
   h3 {
