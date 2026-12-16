@@ -1,0 +1,173 @@
+<section>
+  <article class="popover_card">
+    <button class="popover_button" type="button" popovertarget="popover_besked">
+      Looking for something custom-made?
+    </button>
+    <div id="popover_besked" popover>
+      <button popovertarget="popover_besked">
+        <span></span>
+        <span></span>
+      </button>
+      <h3>Custom-made pieces</h3>
+      <p>Whether you are looking for an occasion headpiece, bridal millinery, or a custom-fitted everyday hat, I take on bespoke commissions. Don't hesitate to reach out to discuss shapes, materials, and timeline.</p>
+
+      <div class="email">
+        <p>Email:&nbsp;</p>
+        <a href="mailto:Frankiehoejris@gmail.com">Frankiehoejris@gmail.com</a>
+      </div>
+      <a href="https://www.instagram.com/frankie.hoejris/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+        Instagram
+      </a>
+      <a class="contact" href="/contact">Contact</a>
+    </div>
+  </article>
+</section>
+
+<script>
+  const popoverButton = document.querySelector<HTMLButtonElement>(".popover_button");
+  const popover = document.querySelector<HTMLElement>("#popover_besked");
+
+  popoverButton?.addEventListener("click", (event) => {
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    if (!isMobile || event.detail === 0) return;
+
+    if (!popoverButton.classList.contains("is-expanded")) {
+      event.preventDefault();
+      popoverButton.classList.add("is-expanded");
+    }
+  });
+
+  popover?.addEventListener("toggle", () => {
+    if (!popover.matches(":popover-open")) {
+      popoverButton?.classList.remove("is-expanded");
+    }
+  });
+</script>
+
+<style>
+  .popover_button {
+    position: fixed;
+    top: 75%;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+    transform: translateX(calc(100% - 78px));
+    transition: transform 0.3s ease;
+    background-color: var(--brand-color);
+    color: var(--secondary-color);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px 0 0 5px;
+  }
+  a {
+    text-decoration: underline;
+  }
+  .email p {
+    margin: 0;
+  }
+  .popover_button.is-expanded {
+    transform: translateX(0);
+  }
+  #popover_besked {
+    background-color: var(--brand-color);
+    color: var(--secondary-color);
+    border-radius: 5px;
+    border: none;
+    padding: 4rem;
+    margin-inline: var(--margin-lodret);
+  }
+  h3 {
+    text-align: center;
+    padding-bottom: 2rem;
+  }
+  .email {
+    display: flex;
+    align-items: baseline;
+  }
+
+  #popover_besked button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  #popover_besked span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 25px;
+    height: 1px;
+    background-color: var(--secondary-color);
+  }
+
+  #popover_besked span:nth-child(1) {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  #popover_besked span:nth-child(2) {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+  #popover_besked::backdrop {
+    background-color: rgb(0 0 0 / 25%);
+  }
+  .contact {
+    color: var(--brand-color);
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    width: fit-content;
+    margin: 2rem auto 0;
+    font-family: var(--font-body);
+    font-size: 10px;
+    padding: 8.5px 15px;
+    border-radius: 7px;
+    background-color: var(--secondary-color);
+    border: 1px solid var(--secondary-color);
+  }
+
+  .contact:hover {
+    background-color: var(--brand-color);
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    text-decoration: none;
+  }
+
+  @media (min-width: 768px) {
+    .contact {
+      font-size: 14px;
+      padding: 4.4px 20px;
+    }
+  }
+
+  @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+    #popover_besked {
+      position: fixed;
+      width: min(600px, calc(100vw - 4rem));
+      max-height: calc(100vh - 4rem);
+      box-sizing: border-box;
+      margin: auto;
+    }
+    .popover_button {
+      transform: translateX(calc(100% - 100px));
+    }
+
+    .popover_button:hover,
+    .popover_button:focus-visible {
+      transform: translateX(0);
+    }
+    a {
+      text-decoration: none;
+    }
+    a:not(.contact):hover {
+      text-decoration: underline;
+    }
+  }
+</style>
