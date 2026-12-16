@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import BackButton from "../../components/BackButton.astro";
+import Popover from "../../components/Popover.astro";
 
 export async function getStaticPaths() {
   const endpoint = "https://gxmpbrpnsrdwsirwpbqy.supabase.co/rest/v1/products";
@@ -44,7 +45,7 @@ const { product } = Astro.props;
       <img src={image} alt={product.productname} />
     ))}
   </div>
-
+  <Popover />
   <div>
     <h2>{product.description_header}</h2>
     <p>{product.description}</p>
