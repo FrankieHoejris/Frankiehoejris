@@ -168,8 +168,10 @@ import BackButton from "../components/BackButton.astro";
       </section>
 
       <section class="info-text" id="competences" hidden>
-        <ul>
-          <li>Theatre millinery, including making wings, animal heads, tails, and all kinds of headwear</li>
+        <ul class="competence-list">
+          <li>
+            Theatre millinery, including making wings, animal heads, tails, <br /> and all kinds of headwear
+          </li>
           <li>Classical millinery</li>
           <li>Costume design</li>
           <li>Concept development</li>
@@ -332,6 +334,7 @@ import BackButton from "../components/BackButton.astro";
     border-radius: 0.25rem;
     color: var(--brand-color);
     cursor: pointer;
+    font-size: var(--h3-mobil);
   }
 
   .info-button.active {
@@ -359,10 +362,16 @@ import BackButton from "../components/BackButton.astro";
   }
 
   .resume-list,
-  #competences > ul {
+  .it-list {
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .competence-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: disc;
   }
 
   .resume-entry p {
@@ -420,7 +429,6 @@ import BackButton from "../components/BackButton.astro";
       grid-template-columns: repeat(5, minmax(0, 1fr));
       grid-template-areas: "copy copy hero hero hero";
       align-items: center;
-      gap: clamp(1.5rem, 4vw, 4rem);
     }
 
     .about-copy {
@@ -457,9 +465,12 @@ import BackButton from "../components/BackButton.astro";
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       align-items: start;
-      gap: clamp(1rem, 2vw, 2rem);
     }
 
+    .about-intro,
+    .about-content {
+      gap: clamp(1rem, 2vw, 2rem);
+    }
     .info-wrapper {
       grid-column: 3 / -1;
     }
