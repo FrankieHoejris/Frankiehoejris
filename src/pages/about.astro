@@ -1,0 +1,479 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BackButton from "../components/BackButton.astro";
+---
+
+<Layout title="About">
+  <BackButton />
+
+  <section class="about-intro">
+    <div class="about-hero">
+      <img src="/img/frankie_workshop.webp" alt="Frankie working at a workshop" />
+      <h1>Frankie Højris</h1>
+    </div>
+    <p class="intro-copy">I create spaces, characters, and objects that help tell a story and enjoy working in unconventional materials and creating for movement, amazement and the awe of a final product.</p>
+  </section>
+
+  <div class="about-content">
+    <div class="info-wrapper">
+    <section class="info-section" aria-label="About information">
+      <div class="info-buttons">
+        <button class="info-button active" type="button" data-text="resume" aria-controls="resume" aria-pressed="true">
+          Resume
+        </button>
+        <button class="info-button" type="button" data-text="education" aria-controls="education" aria-pressed="false">
+          Education
+        </button>
+        <button class="info-button" type="button" data-text="competences" aria-controls="competences" aria-pressed="false">
+          Competences
+        </button>
+      </div>
+    </section>
+    <section class="info-text" id="resume">
+      <ol class="resume-list">
+        <li class="resume-entry">
+          <p>2026</p>
+          <p>
+            <strong>MILLINERY</strong>
+          </p>
+          <p>Opera Australia, Sydney, Australia</p>
+        </li>
+        <li class="resume-entry">
+          <p>2025</p>
+          <p>
+            <strong>MILLINERY</strong>
+          </p>
+          <p>The Royal Danish Theatre, Copenhagen</p>
+        </li>
+        <li class="resume-entry">
+          <p>2024</p>
+          <p>
+            <strong>COSTUMEDESIGNER, TAILOR AND SCENOGRAPHER</strong>
+          </p>
+          <p>JEG ER!, Unge Viken Teater, Lillestrøm</p>
+        </li>
+        <li class="resume-entry">
+          <p>2023</p>
+          <p>
+            <strong>COSTUMEDESIGNER, TAILOR AND SCENOGRAPHER</strong>
+          </p>
+          <p>ÅPNING, Tenthaus Art Collective, Oslo</p>
+        </li>
+        <li class="resume-entry">
+          <p>2022</p>
+          <p>
+            <strong>SCENOGRAPHY ASSISTANT</strong>
+          </p>
+          <p>REGNBUESKOGEN, Nasjonal Museet, Oslo</p>
+        </li>
+        <li class="resume-entry">
+          <p>2022</p>
+          <p>
+            <strong>BARISTA AND WAITER</strong>
+          </p>
+          <p>La Banchina, Copenhagen</p>
+        </li>
+        <li class="resume-entry">
+          <p>2021-2022</p>
+          <p>
+            <strong>FLORIST</strong>
+          </p>
+          <p>Blomster Bjarne, Copenhagen</p>
+        </li>
+        <li class="resume-entry">
+          <p>2021</p>
+          <p>
+            <strong>COSTUMEDESIGN ASSISTANT AND SCENOGRAPHY</strong>
+          </p>
+          <p>DEN HEMMELIGE HAVE, Glyptoteket, Copenhagen</p>
+        </li>
+        <li class="resume-entry">
+          <p>2021</p>
+          <p>
+            <strong>COSTUMEDESIGNER AND STYLING</strong>
+          </p>
+          <p>(It’s The) Industry Baby or Death Of A Supernova</p>
+          <p>Artist recidency, CPH Queer Theatre Fesival, Copenhagen</p>
+        </li>
+        <li class="resume-entry">
+          <p>2021</p>
+          <p>
+            <strong>COSTUMEDESIGNER AND TAILOR</strong>
+          </p>
+          <p>De Brilliante, Oslo Kunstforening, Oslo</p>
+        </li>
+        <li class="resume-entry">
+          <p>2021</p>
+          <p>
+            <strong>COSTUMEDESIGNER, TAILOR AND SCENOGRAPHER</strong>
+          </p>
+          <p>Attempts At Being (Together), Oslo National Academy of the Arts, Oslo</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="info-text" id="education" hidden>
+      <ol class="resume-list">
+        <li class="resume-entry">
+          <p>2022 - 2025</p>
+          <p>
+            <strong>MILLINERY APPRENTICE</strong>
+          </p>
+          <p>
+            <a target="_blank" href="https://www.kglteater.dk/?gad_source=1&gclid=Cj0KCQiAnrOtBhDIARIsAFsSe50clKICOFxulrGQ5B8GKs9oc7FN3NH4eqriK6L18JgDCNHL0tzMkiEaApR9EALw_wcB">
+              The Royal Danish Theatre
+            </a>
+          </p>
+          <p>EUC Syd</p>
+        </li>
+
+        <li class="resume-entry">
+          <p>2019-2021</p>
+          <p>
+            <strong>MASTERS IN DESIGN, COSTUME AND FASHION</strong>
+          </p>
+          <p>
+            <a target="_blank" href="https://khio.no/en/">
+              Kunsthøjskolen i Oslo
+            </a>
+          </p>
+        </li>
+
+        <li class="resume-entry">
+          <p>2011-2014</p>
+          <p>
+            <strong>BACHELOR IN FASHION DESIGN</strong>
+          </p>
+          <p>
+            <a target="_blank" href="https://kglakademi.dk/da">
+              The Royal Danish Academy of Architecture, Design and Conservation
+            </a>
+          </p>
+        </li>
+
+        <li class="resume-entry">
+          <p>2011</p>
+          <p>
+            <strong>FASHION AND TEXTILE</strong>
+          </p>
+          <p>
+            <a target="_blank" href="https://www.designhojskolen.dk/">
+              The Skandinavian Design College
+            </a>
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="info-text" id="competences" hidden>
+      <ul>
+        <li>Theatre millinery, including making wings, animal heads, tails, and all kinds of headwear</li>
+        <li>Classical millinery</li>
+        <li>Costume design</li>
+        <li>Concept development</li>
+        <li>Machine and hand knitting</li>
+        <li>Sustainable design thinking</li>
+        <li>Textile research, development and sourcing</li>
+        <li>Drapery and three-dimensional sketching</li>
+        <li>Collaboration and communication</li>
+        <li>Budget and time management</li>
+        <li>… and much more. What I haven't tried, I can learn</li>
+      </ul>
+
+      <h3>IT</h3>
+      <ul class="it-list">
+        <li>
+          <span>Adobe InDesign 2020</span>
+          <span>●●●●●●●●◦◦</span>
+        </li>
+        <li>
+          <span>Adobe Powerpoint 2020</span>
+          <span>●●●●●●●●●●</span>
+        </li>
+        <li>
+          <span>Adobe Illustrator 2020</span>
+          <span>●●●●●●●●◦◦</span>
+        </li>
+        <li>
+          <span>Adobe Photoshop 2020</span>
+          <span>●●●●●●●●◦◦</span>
+        </li>
+        <li>
+          <span>FreeCAD</span>
+          <span>●●●◦◦◦◦◦◦◦</span>
+        </li>
+        <li>
+          <span>Microsoft Excel</span>
+          <span>●●●●●●●●◦◦</span>
+        </li>
+        <li>
+          <span>Microsoft Word</span>
+          <span>●●●●●●●●●●</span>
+        </li>
+        <li>
+          <span>SketchUp</span>
+          <span>●●●◦◦◦◦◦◦◦</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+  <section class="about-gallery" aria-label="Selected work">
+    <img src="/img/blomster.webp" alt="Colorful fabric flowers" loading="lazy" />
+    <img src="/img/proces.webp" alt="A pair of handmade wings in progress" loading="lazy" />
+    <img src="/img/proces1.webp" alt="Rabbit ears being made" loading="lazy" />
+    <img src="/img/proces2.webp" alt="Sketches for a hat" loading="lazy" />
+    <img src="/img/hatmaking.webp" alt="Hat with needles in it" />
+  </section>
+  </div>
+</Layout>
+
+<!-- Vi laver et script med consts i stedet for at putte dem i toppen mellem --- linjerne, da det er browserside interaktioner og det der er i toppen bliver kørt mens Astro bygger siden -->
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".info-button");
+  const texts = document.querySelectorAll<HTMLElement>(".info-text");
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const textId = button.dataset.text;
+      if (!textId) return;
+
+      buttons.forEach((otherButton) => {
+        const isActive = otherButton === button;
+        otherButton.classList.toggle("active", isActive);
+        otherButton.setAttribute("aria-pressed", String(isActive));
+      });
+
+      texts.forEach((text) => {
+        text.hidden = text.id !== textId;
+      });
+    });
+  });
+</script>
+
+<style>
+  h3 {
+    text-align: center;
+  }
+  .about-intro {
+    margin-bottom: 2rem;
+  }
+
+  .about-hero {
+    position: relative;
+    width: calc(100% + var(--margin-vandret) + var(--margin-vandret));
+    aspect-ratio: 16 / 10;
+    margin-inline: calc(0px - var(--margin-vandret));
+    overflow: hidden;
+  }
+
+  .about-hero::after {
+    inset: 0 0 45%;
+    background: linear-gradient(rgb(0 0 0 / 55%), transparent);
+  }
+
+  .about-hero img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 60%;
+  }
+
+  .about-hero h1 {
+    top: 0.75rem;
+    bottom: auto;
+    position: absolute;
+    z-index: 1;
+    right: 1rem;
+    bottom: 0.75rem;
+    left: 1rem;
+    margin: 0;
+    color: var(--secondary-color);
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    line-height: 1.1;
+    text-align: center;
+    text-shadow: 0 2px 8px rgb(0 0 0 / 45%);
+  }
+
+  .intro-copy {
+    max-width: 40rem;
+    margin: 1.25rem auto 0;
+  }
+
+  .info-section {
+    margin-block: 2rem 1.5rem;
+  }
+
+  .info-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  .info-button {
+    padding: 0.45rem 0.65rem;
+    background: transparent;
+    border: 1px solid var(--brand-color);
+    border-radius: 0.25rem;
+    color: var(--brand-color);
+    cursor: pointer;
+  }
+
+  .info-button.active {
+    background: var(--brand-color);
+    color: var(--secondary-color);
+  }
+
+  .info-button:focus-visible {
+    outline: 2px solid var(--brand-color);
+    outline-offset: 3px;
+  }
+
+  .info-text {
+    width: min(100%, 40rem);
+    margin-inline: auto;
+  }
+
+  #resume,
+  #education {
+    text-align: left;
+  }
+
+  .resume-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .resume-entry + .resume-entry {
+    margin-top: 1.5rem;
+  }
+  .resume-list,
+  #competences > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .resume-entry p {
+    margin: 0 0 0.4rem;
+  }
+
+  .it-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    text-align: left;
+  }
+
+  .it-list li span:last-child {
+    white-space: nowrap;
+  }
+
+  .about-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(4.5rem, 22vw, 8rem);
+    gap: 0.75rem;
+    margin-block: 2.5rem;
+  }
+
+  .about-gallery img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-gallery img:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .about-gallery img:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .about-gallery img:nth-child(3) {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+
+  .about-gallery img:nth-child(4) {
+    grid-column: 1;
+    grid-row: 3 / span 2;
+  }
+
+  @media (min-width: 768px) {
+    .about-intro {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 4rem);
+    }
+
+    .about-hero {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      margin: 0;
+    }
+
+    .about-hero h1 {
+      top: 1rem;
+      right: 1.25rem;
+      bottom: auto;
+      left: 1.25rem;
+    }
+
+    .intro-copy {
+      margin: 0;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: start;
+      gap: clamp(1rem, 2vw, 2rem);
+    }
+
+    .info-wrapper {
+      grid-column: 2 / -1;
+    }
+
+    .about-gallery {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 0;
+    }
+
+    .about-gallery img {
+      width: 100%;
+      height: auto;
+    }
+
+    .about-gallery img:nth-child(1) {
+      aspect-ratio: 4 / 5;
+    }
+
+    .about-gallery img:nth-child(2) {
+      aspect-ratio: 4 / 3;
+    }
+
+    .about-gallery img:nth-child(3) {
+      aspect-ratio: 1;
+    }
+
+    .about-gallery img:nth-child(4) {
+      aspect-ratio: 3 / 4;
+    }
+
+    .about-gallery img:nth-child(5) {
+      aspect-ratio: 4 / 5;
+    }
+  }
+</style>
