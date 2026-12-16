@@ -6,28 +6,26 @@ const options = {
 const products = await fetch(endpoint, options).then((res) => res.json());
 ---
 
-
 <div class="filter">
- <button class="all active">All</button>
- <div class="color-dropdown">
+  <button class="all active">All</button>
+  <div class="color-dropdown">
     <button class="color">
-  Color <span class="arrow"></span>
-</button>
-<div class="dropdown-menu">
-  <button data-color="yellow">Yellow</button>
-  <button data-color="orange">Orange</button>
-  <button data-color="white">White</button>
-  <button data-color="silver">Silver</button>
-  <button data-color="red">Red</button>
-  <button data-color="blue">Blue</button>
-  <button data-color="green">Green</button>
-  <button data-color="black">Black</button>
-  <button data-color="pink">Pink</button>
-</div>
- </div>
+      Color <span class="arrow"></span>
+    </button>
+    <div class="dropdown-menu">
+      <button data-color="yellow">Yellow</button>
+      <button data-color="orange">Orange</button>
+      <button data-color="white">White</button>
+      <button data-color="silver">Silver</button>
+      <button data-color="red">Red</button>
+      <button data-color="blue">Blue</button>
+      <button data-color="green">Green</button>
+      <button data-color="black">Black</button>
+      <button data-color="pink">Pink</button>
+    </div>
+  </div>
   <button class="collections">Collections</button>
 </div>
-
 
 <script>
   const all = document.querySelector(".all");
@@ -68,6 +66,15 @@ const products = await fetch(endpoint, options).then((res) => res.json());
   // Åbn og luk dropdown-menu color
   color.addEventListener("click", () => {
     dropdown.classList.toggle("open");
+  });
+
+  // Luk ved at klikke udenfor dropdown menuen
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+
+    if (target instanceof Element && !target.closest(".color-dropdown")) {
+      dropdown.classList.remove("open");
+    }
   });
 
   // Filtrer efter farve i dropdown-menu
@@ -120,68 +127,70 @@ const products = await fetch(endpoint, options).then((res) => res.json());
     cursor: pointer;
   }
 
-  button:hover,
-button.active {
-  background-color: var(--brand-color);
-  color: var(--secondary-color);
-}
+  button.active {
+    background-color: var(--brand-color);
+    color: var(--secondary-color);
+  }
 
-.color {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+  .color {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
 
-.arrow {
-  width: 6px;
-  height: 6px;
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  transform: rotate(45deg);
-}
+  .arrow {
+    width: 6px;
+    height: 6px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
 
-.color-dropdown {
-        position: relative;
-    }
+  .color-dropdown {
+    position: relative;
+  }
 
-.dropdown-menu {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        background-color: var(--primary-color);
-        border: 1px solid var(--brand-color);
-        border-radius: 7px;
-        z-index: 10;
-    }
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--primary-color);
+    border: 1px solid var(--brand-color);
+    border-radius: 7px;
+    z-index: 10;
+  }
 
-.dropdown-menu.open {
-        display: flex;
-        flex-direction: column;
-        margin-top: 5px;
-        background-color: var(--primary-color);
-    }
+  .dropdown-menu.open {
+    display: flex;
+    flex-direction: column;
+    margin-top: 5px;
+    background-color: var(--primary-color);
+  }
 
-.dropdown-menu button {
-        border: none;
-        border-radius: 7px;
-        white-space: nowrap;
-        margin-top: 5px;
-        background-color: var(--primary-color);
-        padding: 5px 15px;
-    }
+  .dropdown-menu button {
+    border: none;
+    border-radius: 7px;
+    white-space: nowrap;
+    margin-top: 5px;
+    background-color: var(--primary-color);
+    padding: 5px 15px;
+  }
 
-    /* desktop */
-@media (min-width: 768px) {
+  /* desktop */
+  @media (min-width: 768px) {
     .filter button {
       font-size: 14px;
       padding: 4.4px 20px;
     }
     .dropdown-menu.open {
-        display: flex;
-        flex-direction: column;
-        margin-top: 5px;
-        background-color: var(--primary-color);
+      display: flex;
+      flex-direction: column;
+      margin-top: 5px;
+      background-color: var(--primary-color);
+    }
+    button:hover {
+      text-decoration: underline;
     }
   }
-  </style>
+</style>
