@@ -7,7 +7,7 @@
   <a class="costumedesign" href="/">
     <img src="/img/costume-pic.webp" alt="Costume design" />
     <h2>
-      Costume <br /> Design
+      <span>Costume</span> <span>design</span>
     </h2>
   </a>
   <a class="millinery" href="/millinery">
@@ -91,7 +91,9 @@
     font-size: var(--h2-mobil);
     line-height: 1;
   }
-
+  .costumedesign h2 span {
+    display: block;
+  }
   @media (min-width: 768px) {
     .hero h2::after {
       display: none;
@@ -109,6 +111,9 @@
     .costumedesign:hover img,
     .millinery:hover video {
       transform: scale(1.06);
+    }
+    .costumedesign h2 span {
+      display: inline;
     }
   }
 </style>

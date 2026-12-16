@@ -77,7 +77,7 @@ h2 {
   color: var(--brand-color);
   font-family: var(--font-header);
   font-weight: 400;
-  letter-spacing: 5%;
+  letter-spacing: 4%;
 }
 
 h3 {
