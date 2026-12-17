@@ -226,7 +226,6 @@ import ToTopButton from "../components/ToTopButton.astro";
         <Button text="Contact" link="/contact" />
       </div>
     </div>
-    <ToTopButton />
     <section class="about-gallery" aria-label="Selected work">
       <img src="/img/blomster.webp" alt="Colorful fabric flowers" loading="lazy" />
       <img src="/img/proces.webp" alt="A pair of handmade wings in progress" loading="lazy" />
@@ -235,6 +234,7 @@ import ToTopButton from "../components/ToTopButton.astro";
       <img src="/img/hatmaking.webp" alt="Hat with needles in it" />
     </section>
   </div>
+  <ToTopButton />
 </Layout>
 
 <!-- Vi laver et script med consts i stedet for at putte dem i toppen mellem --- linjerne, da det er browserside interaktioner og det der er i toppen bliver kørt mens Astro bygger siden -->
