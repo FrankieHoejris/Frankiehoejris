@@ -10,7 +10,7 @@ const productTwo = products.find((product) => product.productname === "Wave.brim
 // Finder billederne
 const collectionImage = (product, name) => product.img.find((image) => image.includes(name));
 
-// API-billeder linker til hatten - lokale billeder linker til forsiden
+// API-billeder linker til hatten; lokale billeder linker til Costume Design.
 
 // src = Det primære billede
 // previewSrc = Det billede, der vises som preview
@@ -29,7 +29,7 @@ const localImage = (name, alt = name) => ({
   src: `/img/${name}.webp`,
   previewSrc: `/img/${name}2.webp`,
   alt,
-  href: "/",
+  href: "/costume-design",
 });
 
 // Samler alle billeder
